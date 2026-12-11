@@ -8,14 +8,14 @@ from reportlab.pdfgen import canvas
 
 
 class PdfService:
-    # Carnet de 85.60 x 53.98 mm en orientacion vertical.
-    PAGE_W, PAGE_H = 53.98 * mm, 85.60 * mm
+    # Carnet CR80 de 85.60 x 53.98 mm en orientacion horizontal.
+    PAGE_W, PAGE_H = 85.60 * mm, 53.98 * mm
 
     @classmethod
     def generate_pdf(
         cls,
         front_image: Image.Image,
-        back_image_path: str | Path | None = None,
+        back_image: Image.Image | str | Path | None = None,
         output_folder: str | Path = "output",
         filename: str | None = None,
     ) -> str:
@@ -31,10 +31,12 @@ class PdfService:
         pdf.setViewerPreference("PrintScaling", "None")
 
         cls._add_page(pdf, front_image)
-        if back_image_path is None:
+        if back_image is None:
             cls._add_page(pdf, Image.new("RGB", front_image.size, "white"))
+        elif isinstance(back_image, Image.Image):
+            cls._add_page(pdf, back_image)
         else:
-            cls._add_page(pdf, Path(back_image_path))
+            cls._add_page(pdf, Path(back_image))
 
         pdf.save()
         return str(output_path)

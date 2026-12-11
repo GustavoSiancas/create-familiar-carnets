@@ -2,15 +2,15 @@
 ; SEE THE DOCUMENTATION FOR DETAILS ON CREATING INNO SETUP SCRIPT FILES!
 ; Non-commercial use only
 
-#define MyAppName "Generacion de Carnet de Defensores"
+#define MyAppName "Generacion de Carnet Familiar"
 #define MyAppVersion "1.0.0"
 #define MyAppPublisher "Ilustre Colegio de Abogados de Lima"
-#define MyAppExeName "Generacion_Carnet_Defensores.exe"
+#define MyAppExeName "Generacion_Carnet_Familiar.exe"
 
 [Setup]
 ; NOTE: The value of AppId uniquely identifies this application. Do not use the same AppId value in installers for other applications.
 ; (To generate a new GUID, click Tools | Generate GUID inside the IDE.)
-AppId={{C006C4EF-0DBE-4E01-88E9-C521A8B5CB0A}
+AppId={{E014B30F-1984-46FC-9B0A-61865B3D5E6A}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
@@ -38,7 +38,7 @@ RestartApplications=no
 ; Uncomment the following line to run in non administrative install mode (install for current user only).
 ;PrivilegesRequired=lowest
 OutputDir={#SourcePath}\Output
-OutputBaseFilename=Generacion_Carnet_Defensores_Setup
+OutputBaseFilename=Generacion_Carnet_Familiar_Setup
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern dynamic

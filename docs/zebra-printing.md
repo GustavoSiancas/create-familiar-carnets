@@ -1,18 +1,19 @@
 # Impresion directa en Zebra ZXP Series 7
 
-El boton IMPRIMIR esta junto a EXPORTAR DATA y permanece bloqueado hasta completar
-N° CAL, nombres y apellidos. Al activarse, crea internamente un PDF temporal de dos
-paginas del carnet actual (frente y reverso en blanco) y lo envia en un unico trabajo. No abre visores ni dialogos de impresion. El PDF
+El boton IMPRIMIR esta junto a EXPORTAR DATA. Si faltan datos del familiar o del
+titular, avisa cuales faltan y no imprime. Con todo completo, crea internamente un PDF
+temporal de dos paginas horizontales del carnet actual (frente con datos y foto, y
+reverso de assets/back.jpg) y lo envia en un unico trabajo. No abre visores ni dialogos de impresion. El PDF
 temporal se elimina al terminar el envio. El resultado se muestra debajo de los
 botones. El ID mostrado corresponde al trabajo en la cola, no confirma que la
-tarjeta haya salido fisicamente.
+tarjeta haya salido fisicamente. Si el envio no da error, Impreso pasa a SI.
 
 ## Configuracion previa en Windows
 
 Usar la cola exacta `Zebra ZXP Series 7 Network Card Printer` y guardar las
 preferencias desde el mismo usuario de Windows que ejecuta la aplicacion:
 
-- CR80, 85.60 x 53.98 mm; la orientacion puede ser vertical u horizontal.
+- CR80, 85.60 x 53.98 mm; el carnet es horizontal (si el driver usa vertical, se gira el raster).
 - Tamano real, sin ajuste automatico.
 - Print on both sides / Duplex.
 - Una combinacion de ribbon con YMC en **ambas** caras; por ejemplo
@@ -53,7 +54,7 @@ privados. Los campos publicos solo se validan cuando `Fields` los declara
 validos. Un valor incompatible detiene el envio, sin cambiar preferencias.
 Las opciones privadas de ribbon y laminacion quedan a cargo del driver.
 
-Logs: `%LOCALAPPDATA%\CarnetR\logs\zebra-print.log` (con rotacion).
+Logs: `%LOCALAPPDATA%\CarnetFamiliares\logs\zebra-print.log` (con rotacion).
 
 ## Tamano real y trabajo unico
 

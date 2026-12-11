@@ -53,7 +53,7 @@ class ZebraPrinterService:
     def _file_logger() -> logging.Logger:
         logger = logging.getLogger("carnet.zebra")
         if not logger.handlers:
-            folder = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "CarnetR" / "logs"
+            folder = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "CarnetFamiliares" / "logs"
             folder.mkdir(parents=True, exist_ok=True)
             handler = RotatingFileHandler(folder / "zebra-print.log", maxBytes=2_000_000,
                 backupCount=3, encoding="utf-8")
